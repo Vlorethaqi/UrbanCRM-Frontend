@@ -5,11 +5,11 @@ import { useAuth } from './context/AuthContext';
 
 import Login from './pages/auth/Login';
 import Dashboard from './pages/dashboard/Dashboard';
+import Businesses from './pages/businesses/Businesses';
+import Contacts from './pages/contacts/Contacts';
 
 import MainLayout from './layouts/MainLayout';
 import ProtectedRoute from './components/common/ProtectedRoute';
-
-import Businesses from './pages/businesses/Businesses';
 
 function App() {
     const { isAuthenticated, user } = useAuth();
@@ -26,6 +26,7 @@ function App() {
 
     return (
         <Routes>
+
             {/* PUBLIC ROUTES */}
 
             <Route
@@ -39,12 +40,32 @@ function App() {
 
             {/* PROTECTED INTERNAL ROUTES */}
 
-            <Route element={<ProtectedRoute allowedRoles={['SUPER_ADMIN', 'ADMIN', 'EMPLOYEE']} />}>
+            <Route
+                element={
+                    <ProtectedRoute
+                        allowedRoles={['SUPER_ADMIN', 'ADMIN', 'EMPLOYEE']}
+                    />
+                }
+            >
                 <Route element={<MainLayout />}>
-                    <Route path="/dashboard" element={<Dashboard />} />
-                    <Route path="/businesses" element={<Businesses />} />
+
+                    <Route
+                        path="/dashboard"
+                        element={<Dashboard />}
+                    />
+
+                    <Route
+                        path="/businesses"
+                        element={<Businesses />}
+                    />
+
+                    <Route
+                        path="/contacts"
+                        element={<Contacts />}
+                    />
 
                     {/* Other internal pages will be added here */}
+
                 </Route>
             </Route>
 
@@ -72,9 +93,18 @@ function App() {
 
             {/* DEFAULT ROUTE */}
 
-            <Route path="/" element={<Navigate to={getDefaultRoute()} replace />} />
+            <Route
+                path="/"
+                element={<Navigate to={getDefaultRoute()} replace />}
+            />
 
-            <Route path="*" element={<Navigate to={getDefaultRoute()} replace />} />
+            {/* UNKNOWN ROUTES */}
+
+            <Route
+                path="*"
+                element={<Navigate to={getDefaultRoute()} replace />}
+            />
+
         </Routes>
     );
 }
