@@ -1,0 +1,248 @@
+
+* {
+    box-sizing: border-box;
+}
+
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+    background: #f7f8fc;
+    color: #202938;
+    font-family: 'Inter', sans-serif;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 255px;
+    min-width: 255px;
+    min-height: 100vh;
+    background: #17243a;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    padding: 28px 18px 20px;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 10px;
+    margin-bottom: 48px;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.brand-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: #4776e6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.sidebar-label {
+    padding: 0 12px;
+    margin-bottom: 14px;
+    color: #8290a6;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.sidebar-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 12px 13px;
+    border-radius: 8px;
+    color: #b7c1d1;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: 0.2s ease;
+}
+
+.sidebar-link svg {
+    font-size: 18px;
+}
+
+.sidebar-link:hover {
+    background: #263751;
+    color: #ffffff;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    border-top: 1px solid #304057;
+    padding-top: 20px;
+}
+
+.sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 0 5px;
+    margin-bottom: 18px;
+}
+
+.user-avatar {
+    width: 37px;
+    height: 37px;
+    border-radius: 50%;
+    background: #4776e6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.user-info strong {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.user-info span {
+    color: #9ca9bc;
+    font-size: 10px;
+}
+
+.logout-button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 13px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #b7c1d1;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.logout-button:hover {
+    background: #263751;
+    color: #ffffff;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.topbar {
+    min-height: 94px;
+    background: #ffffff;
+    border-bottom: 1px solid #edf0f5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 38px;
+}
+
+.topbar h2 {
+    margin: 0 0 5px;
+    font-size: 19px;
+    font-weight: 650;
+}
+
+.topbar p {
+    margin: 0;
+    color: #8b95a5;
+    font-size: 12px;
+}
+
+.notification-button {
+    width: 39px;
+    height: 39px;
+    border: 1px solid #e8ebf1;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #596579;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+.notification-button:hover {
+    background: #f5f7fb;
+}
+
+.page-content {
+    padding: 32px 38px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .sidebar {
+        width: 215px;
+        min-width: 215px;
+    }
+
+    .topbar,
+    .page-content {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+}
+
+@media (max-width: 650px) {
+    .app-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+        padding: 15px;
+    }
+
+    .sidebar-brand {
+        margin-bottom: 20px;
+    }
+
+    .sidebar-navigation {
+        flex-direction: row;
+        overflow-x: auto;
+    }
+
+    .sidebar-link {
+        flex-shrink: 0;
+    }
+
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .topbar {
+        min-height: 75px;
+        padding: 15px 20px;
+    }
+
+    .page-content {
+        padding: 22px 18px;
+    }
+}

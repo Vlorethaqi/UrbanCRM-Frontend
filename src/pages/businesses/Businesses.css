@@ -1,0 +1,700 @@
+
+/* ========================================
+   BUSINESSES PAGE
+======================================== */
+
+.businesses-page {
+    width: 100%;
+}
+
+.businesses-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.businesses-eyebrow {
+    color: #4776e6;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.businesses-heading h1 {
+    margin: 8px 0;
+    color: #202938;
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: -0.7px;
+}
+
+.businesses-heading p {
+    margin: 0;
+    color: #8993a3;
+    font-size: 13px;
+}
+
+.add-business-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 11px 17px;
+    border: none;
+    border-radius: 8px;
+    background: #4776e6;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.add-business-button:hover {
+    background: #365fc5;
+}
+
+.add-business-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+
+/* ========================================
+   SUMMARY
+======================================== */
+
+.businesses-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 23px;
+}
+
+.businesses-summary > div {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px 22px;
+    background: #ffffff;
+    border: 1px solid #edf0f5;
+    border-radius: 11px;
+}
+
+.businesses-summary span {
+    color: #8490a1;
+    font-size: 12px;
+}
+
+.businesses-summary strong {
+    color: #202938;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+
+/* ========================================
+   MAIN PANEL AND TOOLBAR
+======================================== */
+
+.businesses-panel {
+    background: #ffffff;
+    border: 1px solid #edf0f5;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.businesses-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 22px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.business-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 300px;
+    padding: 10px 12px;
+    border: 1px solid #e8ecf2;
+    border-radius: 8px;
+    color: #98a1af;
+}
+
+.business-search input {
+    width: 100%;
+    border: none;
+    outline: none;
+    color: #263247;
+    font-size: 12px;
+    background: transparent;
+}
+
+.business-search input::placeholder {
+    color: #a3abba;
+}
+
+.businesses-toolbar select {
+    min-width: 145px;
+    padding: 10px 12px;
+    border: 1px solid #e8ecf2;
+    border-radius: 8px;
+    outline: none;
+    background: #ffffff;
+    color: #596579;
+    font-size: 12px;
+}
+
+
+/* ========================================
+   BUSINESSES TABLE
+======================================== */
+
+.businesses-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.businesses-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.businesses-table th {
+    padding: 15px 20px;
+    background: #fafbfc;
+    color: #8993a3;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+}
+
+.businesses-table td {
+    padding: 17px 20px;
+    border-top: 1px solid #f0f2f6;
+    color: #687487;
+    font-size: 12px;
+}
+
+.businesses-table tbody tr:hover {
+    background: #fafbfe;
+}
+
+.businesses-table td strong {
+    color: #263247;
+    font-weight: 600;
+}
+
+
+/* ========================================
+   BUSINESS STATUS
+======================================== */
+
+.business-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.business-status.active {
+    background: #eaf8f0;
+    color: #299866;
+}
+
+.business-status.prospect {
+    background: #fff4e6;
+    color: #d58b35;
+}
+
+.business-status.inactive {
+    background: #f0f1f4;
+    color: #778295;
+}
+
+.business-status.unknown {
+    background: #f0f1f4;
+    color: #778295;
+}
+
+
+/* ========================================
+   TABLE ACTION BUTTONS
+======================================== */
+
+.business-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.business-action-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #5269b5;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.business-action-button:hover {
+    background: #eef2ff;
+    border-color: #c7d2fe;
+}
+
+.business-action-button.delete-action {
+    color: #dc2626;
+}
+
+.business-action-button.delete-action:hover {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #b91c1c;
+}
+
+.business-action-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* ========================================
+   TABLE FOOTER AND STATES
+======================================== */
+
+.businesses-table-footer {
+    padding: 15px 22px;
+    border-top: 1px solid #edf0f5;
+    color: #98a1af;
+    font-size: 11px;
+}
+
+.businesses-message,
+.businesses-error {
+    padding: 45px 20px;
+    text-align: center;
+    color: #8993a3;
+    font-size: 13px;
+}
+
+.businesses-error {
+    color: #c84c55;
+}
+
+
+/* ========================================
+   BUSINESS MODAL
+======================================== */
+
+.business-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.business-modal {
+    width: 100%;
+    max-width: 650px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 28px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.business-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.business-modal-header h2 {
+    margin: 0 0 6px;
+    color: #172033;
+    font-size: 22px;
+}
+
+.business-modal-header p {
+    margin: 0;
+    color: #718096;
+    font-size: 14px;
+}
+
+.modal-close-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 8px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.modal-close-button:hover {
+    background: #e2e8f0;
+}
+
+
+/* ========================================
+   BUSINESS FORM
+======================================== */
+
+.business-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.business-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.business-form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.business-form-group label {
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.business-form-group input,
+.business-form-group select,
+.business-form-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 12px;
+    border: 1px solid #dbe2ea;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #172033;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.business-form-group input:focus,
+.business-form-group select:focus,
+.business-form-group textarea:focus {
+    border-color: #4263eb;
+    box-shadow: 0 0 0 3px rgba(66, 99, 235, 0.1);
+}
+
+.business-form-group textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+
+/* ========================================
+   FORM ACTIONS
+======================================== */
+
+.business-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.cancel-business-button,
+.save-business-button {
+    padding: 11px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.cancel-business-button {
+    background: #ffffff;
+    border: 1px solid #dbe2ea;
+    color: #475569;
+}
+
+.cancel-business-button:hover {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+}
+
+.save-business-button {
+    background: #263b80;
+    border: 1px solid #263b80;
+    color: #ffffff;
+}
+
+.save-business-button:hover {
+    background: #1e306b;
+    border-color: #1e306b;
+}
+
+.cancel-business-button:disabled,
+.save-business-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* ========================================
+   FORM ERROR
+======================================== */
+
+.business-form-error {
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    background: #fef2f2;
+    color: #b91c1c;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* ========================================
+   BUSINESS DETAILS MODAL
+======================================== */
+
+.business-details-modal {
+    max-width: 720px;
+    padding: 32px;
+}
+
+.business-details-modal .business-modal-header {
+    padding-bottom: 22px;
+    border-bottom: 1px solid #e8edf3;
+    margin-bottom: 25px;
+}
+
+.business-details-modal .businesses-eyebrow {
+    display: inline-block;
+    margin-bottom: 9px;
+    color: #5269b5;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.business-details-modal .business-modal-header h2 {
+    margin-bottom: 7px;
+    color: #172033;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.business-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.business-detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    padding: 16px;
+    background: #f8fafc;
+    border: 1px solid #edf0f5;
+    border-radius: 10px;
+}
+
+.business-detail-item span,
+.business-description > span {
+    color: #8490a3;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.business-detail-item strong {
+    color: #263247;
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.business-description {
+    margin-top: 18px;
+    padding: 18px;
+    background: #f8fafc;
+    border: 1px solid #edf0f5;
+    border-radius: 10px;
+}
+
+.business-description p {
+    margin: 10px 0 0;
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.business-details-modal .business-form-actions {
+    padding-top: 20px;
+    border-top: 1px solid #e8edf3;
+}
+
+.business-details-modal .cancel-business-button {
+    min-width: 100px;
+}
+
+
+/* ========================================
+   DELETE CONFIRMATION MODAL
+======================================== */
+
+.delete-business-modal {
+    max-width: 480px;
+}
+
+.delete-business-modal .business-modal-header {
+    padding-bottom: 18px;
+    border-bottom: 1px solid #e8edf3;
+}
+
+.delete-business-content {
+    padding: 18px;
+    margin: 18px 0;
+    background: #f8fafc;
+    border: 1px solid #e8edf3;
+    border-radius: 10px;
+}
+
+.delete-business-content strong {
+    display: block;
+    color: #263247;
+    font-size: 15px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.delete-business-content p {
+    margin: 8px 0 0;
+    color: #8490a3;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.delete-business-modal .business-form-actions {
+    padding-top: 18px;
+    border-top: 1px solid #e8edf3;
+}
+
+.delete-business-button {
+    padding: 11px 18px;
+    background: #dc2626;
+    color: #ffffff;
+    border: 1px solid #dc2626;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.delete-business-button:hover {
+    background: #b91c1c;
+    border-color: #b91c1c;
+}
+
+.delete-business-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 750px) {
+    .businesses-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .businesses-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .businesses-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .business-search {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .businesses-toolbar select {
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .business-modal {
+        padding: 20px;
+    }
+
+    .business-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .business-form-group.full-width {
+        grid-column: auto;
+    }
+
+    .business-details-modal {
+        padding: 20px;
+    }
+
+    .business-details-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .delete-business-modal {
+        padding: 20px;
+    }
+
+    .delete-business-modal .business-form-actions {
+        flex-wrap: wrap;
+    }
+}
