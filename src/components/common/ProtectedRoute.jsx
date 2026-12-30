@@ -1,8 +1,9 @@
 
 import { Navigate, Outlet } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import { hasPermission } from '../../utils/permissions';
 
-const ProtectedRoute = ({ allowedRoles }) => {
+const ProtectedRoute = ({ allowedRoles, permissionModule, permissionAction = 'view' }) => {
     const { isAuthenticated, user } = useAuth();
 
     if (!isAuthenticated) {
@@ -19,6 +20,14 @@ const ProtectedRoute = ({ allowedRoles }) => {
         }
 
         return <Navigate to="/dashboard" replace />;
+    }
+
+    if (permissionModule && !hasPermission(user, permissionModule, permissionAction)) {
+        return (
+            <div className="access-denied-message">
+                You do not have access to this module. Please contact your administrator.
+            </div>
+        );
     }
 
     return <Outlet />;

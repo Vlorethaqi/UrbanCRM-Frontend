@@ -10,9 +10,11 @@ import Contacts from './pages/contacts/Contacts';
 import Activities from './pages/activities/Activities';
 import Opportunities from './pages/opportunities/Opportunities';
 import Grants from './pages/grants/Grants';
+import UserManagement from './pages/users/UserManagement';
 
 import MainLayout from './layouts/MainLayout';
 import ProtectedRoute from './components/common/ProtectedRoute';
+import { hasPermission } from './utils/permissions';
 
 function App() {
     const { isAuthenticated, user } = useAuth();
@@ -23,6 +25,12 @@ function App() {
         if (user?.role === 'CLIENT') return '/client';
 
         if (user?.role === 'PARTNER') return '/partner';
+
+        if (user?.role === 'EMPLOYEE') {
+            const modules = ['dashboard', 'businesses', 'contacts', 'activities', 'opportunities', 'grants'];
+            const firstAccessibleModule = modules.find((moduleName) => hasPermission(user, moduleName, 'view'));
+            return firstAccessibleModule ? `/${firstAccessibleModule}` : '/dashboard';
+        }
 
         return '/dashboard';
     };
@@ -52,36 +60,38 @@ function App() {
             >
                 <Route element={<MainLayout />}>
 
-                    <Route
-                        path="/dashboard"
-                        element={<Dashboard />}
-                    />
+                    <Route element={<ProtectedRoute permissionModule="dashboard" />}>
+                        <Route path="/dashboard" element={<Dashboard />} />
+                    </Route>
 
-                    <Route
-                        path="/businesses"
-                        element={<Businesses />}
-                    />
+                    <Route element={<ProtectedRoute permissionModule="businesses" />}>
+                        <Route path="/businesses" element={<Businesses />} />
+                    </Route>
 
-                    <Route
-                        path="/contacts"
-                        element={<Contacts />}
-                    />
+                    <Route element={<ProtectedRoute permissionModule="contacts" />}>
+                        <Route path="/contacts" element={<Contacts />} />
+                    </Route>
 
-                    <Route
-                        path="/activities"
-                        element={<Activities />}
-                    />
+                    <Route element={<ProtectedRoute permissionModule="activities" />}>
+                        <Route path="/activities" element={<Activities />} />
+                    </Route>
 
-                    <Route
-                        path="/opportunities"
-                        element={<Opportunities />}
-                    />
+                    <Route element={<ProtectedRoute permissionModule="opportunities" />}>
+                        <Route path="/opportunities" element={<Opportunities />} />
+                    </Route>
 
-                    <Route
-                        path="/grants"
-                        element={<Grants />}
-                    />
+                    <Route element={<ProtectedRoute permissionModule="grants" />}>
+                        <Route path="/grants" element={<Grants />} />
+                    </Route>
 
+                </Route>
+            </Route>
+
+            <Route
+                element={<ProtectedRoute allowedRoles={['SUPER_ADMIN', 'ADMIN']} />}
+            >
+                <Route element={<MainLayout />}>
+                    <Route path="/users" element={<UserManagement />} />
                 </Route>
             </Route>
 

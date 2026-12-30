@@ -14,13 +14,16 @@ import {
 
 import api from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
+import { hasPermission } from '../../utils/permissions';
 import ActivityForm from './ActivityForm';
 import ActivityDetails from './ActivityDetails';
 import './Activities.css';
 
 const Activities = () => {
     const { user } = useAuth();
-    const canDelete = ['SUPER_ADMIN', 'ADMIN'].includes(user?.role);
+    const canCreate = hasPermission(user, 'activities', 'create');
+    const canUpdate = hasPermission(user, 'activities', 'update');
+    const canDelete = hasPermission(user, 'activities', 'delete');
     const [activities, setActivities] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
@@ -139,14 +142,14 @@ const Activities = () => {
                     <p>Manage tasks, meetings and communication history.</p>
                 </div>
 
-                <button
+                {canCreate && <button
                     className="activity-add-button"
                     onClick={handleCreate}
                     type="button"
                 >
                     <FiPlus />
                     <span>Add Activity</span>
-                </button>
+                </button>}
             </div>
 
             <div className="activity-stats">
@@ -316,13 +319,13 @@ const Activities = () => {
                                                     <FiEye />
                                                 </button>
 
-                                                <button
+                                                {canUpdate && <button
                                                     type="button"
                                                     title="Edit activity"
                                                     onClick={() => handleEdit(activity)}
                                                 >
                                                     <FiEdit2 />
-                                                </button>
+                                                </button>}
 
                                                 {canDelete && (
                                                     <button

@@ -10,6 +10,7 @@ import {
 
 import api from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
+import { hasPermission } from '../../utils/permissions';
 import ContactForm from './ContactForm';
 import ContactDetails from './ContactDetails';
 import './Contacts.css';
@@ -41,7 +42,9 @@ const Contacts = () => {
     const [businessFilter, setBusinessFilter] = useState('ALL');
     const [primaryFilter, setPrimaryFilter] = useState('ALL');
 
-    const canDelete = ['SUPER_ADMIN', 'ADMIN'].includes(user?.role);
+    const canCreate = hasPermission(user, 'contacts', 'create');
+    const canUpdate = hasPermission(user, 'contacts', 'update');
+    const canDelete = hasPermission(user, 'contacts', 'delete');
 
     // Fetch contacts
     const fetchContacts = async () => {
@@ -267,13 +270,13 @@ const Contacts = () => {
                     </p>
                 </div>
 
-                <button
+                {canCreate && <button
                     className="add-contact-button"
                     onClick={handleOpenCreateForm}
                 >
                     <FiPlus />
                     Add Contact
-                </button>
+                </button>}
             </div>
 
             {/* Summary Cards */}
@@ -423,13 +426,13 @@ const Contacts = () => {
                                                     <FiEye />
                                                 </button>
 
-                                                <button
+                                                {canUpdate && <button
                                                     className="contact-action-button"
                                                     title="Edit contact"
                                                     onClick={() => handleOpenEditForm(contact)}
                                                 >
                                                     <FiEdit2 />
-                                                </button>
+                                                </button>}
 
                                                 {canDelete && (
                                                     <button

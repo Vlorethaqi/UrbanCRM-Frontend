@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { FiEdit2, FiEye, FiPlus, FiSearch, FiTrash2, FiCheck, FiX, FiMessageSquare } from 'react-icons/fi';
 import { useAuth } from '../../context/AuthContext';
+import { hasPermission } from '../../utils/permissions';
 import api from '../../services/api';
 import GrantForm from './GrantForm';
 import GrantDetails from './GrantDetails';
@@ -33,6 +34,9 @@ const Grants = () => {
     const [reviewError, setReviewError] = useState('');
 
     const isAdmin = ['ADMIN', 'SUPER_ADMIN'].includes(user?.role);
+    const canCreate = hasPermission(user, 'grants', 'create');
+    const canUpdate = hasPermission(user, 'grants', 'update');
+    const canDelete = hasPermission(user, 'grants', 'delete');
 
     const fetchGrants = async () => {
         try {
@@ -162,7 +166,7 @@ const Grants = () => {
                     <h1>Grants</h1>
                     <p>Manage funding opportunities and review staff requests.</p>
                 </div>
-                {isAdmin && <button className="add-grant-button" onClick={openCreate}><FiPlus /> Add Grant</button>}
+                {canCreate && <button className="add-grant-button" onClick={openCreate}><FiPlus /> Add Grant</button>}
             </div>
 
             <div className="grants-summary">
@@ -197,10 +201,8 @@ const Grants = () => {
                                 <td><span className={`grant-status ${grant.status.toLowerCase()}`}>{statusLabels[grant.status] || grant.status}</span></td>
                                 <td><div className="grant-actions">
                                     <button title="View grant" onClick={() => setSelectedGrant(grant)}><FiEye /></button>
-                                    {isAdmin ? <>
-                                        <button title="Edit grant" onClick={() => openEdit(grant)}><FiEdit2 /></button>
-                                        <button title="Delete grant" className="delete-action" onClick={() => { setDeleteTarget(grant); setDeleteError(''); }}><FiTrash2 /></button>
-                                    </> : <button title={hasPending ? 'Request pending' : 'Request grant change'} disabled={hasPending} onClick={() => openRequest(grant)}><FiMessageSquare /></button>}
+                                    {canUpdate ? <button title="Edit grant" onClick={() => openEdit(grant)}><FiEdit2 /></button> : <button title={hasPending ? 'Request pending' : 'Request grant update'} disabled={hasPending} onClick={() => { openRequest(grant); setRequestAction('UPDATE'); }}><FiMessageSquare /></button>}
+                                    {canDelete ? <button title="Delete grant" className="delete-action" onClick={() => { setDeleteTarget(grant); setDeleteError(''); }}><FiTrash2 /></button> : <button title={hasPending ? 'Request pending' : 'Request grant deletion'} disabled={hasPending} onClick={() => { openRequest(grant); setRequestAction('DELETE'); }}><FiTrash2 /></button>}
                                 </div></td>
                             </tr>;
                         })}</tbody>

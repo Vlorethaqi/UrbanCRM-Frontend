@@ -9,11 +9,17 @@ import {
 } from 'react-icons/fi';
 
 import api from '../../services/api';
+import { useAuth } from '../../context/AuthContext';
+import { hasPermission } from '../../utils/permissions';
 import BusinessForm from './BusinessForm';
 import BusinessDetails from './BusinessDetails';
 import './Businesses.css';
 
 const Businesses = () => {
+    const { user } = useAuth();
+    const canCreate = hasPermission(user, 'businesses', 'create');
+    const canUpdate = hasPermission(user, 'businesses', 'update');
+    const canDelete = hasPermission(user, 'businesses', 'delete');
     const [businesses, setBusinesses] = useState([]);
     const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState(false);
@@ -234,13 +240,13 @@ const Businesses = () => {
                     </p>
                 </div>
 
-                <button
+                {canCreate && <button
                     className="add-business-button"
                     onClick={handleOpenCreateForm}
                 >
                     <FiPlus />
                     Add Business
-                </button>
+                </button>}
             </div>
 
             {/* Summary Cards */}
@@ -367,21 +373,21 @@ const Businesses = () => {
                                                     <FiEye />
                                                 </button>
 
-                                                <button
+                                                {canUpdate && <button
                                                     className="business-action-button"
                                                     title="Edit business"
                                                     onClick={() => handleOpenEditForm(business)}
                                                 >
                                                     <FiEdit2 />
-                                                </button>
+                                                </button>}
 
-                                                <button
+                                                {canDelete && <button
                                                     className="business-action-button delete-action"
                                                     title="Delete business"
                                                     onClick={() => handleOpenDeleteConfirmation(business)}
                                                 >
                                                     <FiTrash2 />
-                                                </button>
+                                                </button>}
 
                                             </div>
                                         </td>

@@ -12,8 +12,10 @@ import {
     FiTrendingUp,
     FiGift,
     FiBell,
-    FiLogOut
+    FiLogOut,
+    FiUserCheck
 } from 'react-icons/fi';
+import { hasPermission } from '../utils/permissions';
 
 import './MainLayout.css';
 
@@ -94,8 +96,22 @@ const MainLayout = () => {
             label: 'Referrals',
             path: '/referrals',
             icon: <FiUsers  />
-        }
+        },
+        ...(user?.role === 'ADMIN' || user?.role === 'SUPER_ADMIN' ? [{
+            label: 'User Management',
+            path: '/users',
+            icon: <FiUserCheck />
+        }] : [])
     ];
+
+    const visibleNavigation = navigation.filter((item) => {
+        if (item.path === '/users') return true;
+        if (item.path === '/referrals') {
+            return ['ADMIN', 'SUPER_ADMIN'].includes(user?.role);
+        }
+        const moduleName = item.path.slice(1);
+        return hasPermission(user, moduleName, 'view');
+    });
 
     const initials = `${user?.first_name?.charAt(0) || ''}${user?.last_name?.charAt(0) || ''}`;
 
@@ -114,7 +130,7 @@ const MainLayout = () => {
                     <p className="sidebar-label">WORKSPACE</p>
 
                     <nav className="sidebar-navigation">
-                        {navigation.map((item) => (
+                        {visibleNavigation.map((item) => (
                             <NavLink
                                 key={item.path}
                                 to={item.path}
@@ -142,7 +158,11 @@ const MainLayout = () => {
                                 {user?.first_name} {user?.last_name}
                             </strong>
 
-                            <span>{user?.role}</span>
+                            <span>
+                                {user?.job_title
+                                    ? `${user.job_title} · ${user.role}`
+                                    : user?.role}
+                            </span>
                         </div>
                     </div>
 
