@@ -1,0 +1,105 @@
+.grant-form-grid,
+.grant-request-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.grant-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 15px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.grant-form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.grant-form-group small {
+    color: #8993a3;
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.grant-form-group input,
+.grant-form-group select,
+.grant-form-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 12px;
+    border: 1px solid #dbe2ea;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #172033;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    outline: none;
+}
+
+.grant-form-group input:focus,
+.grant-form-group select:focus,
+.grant-form-group textarea:focus {
+    border-color: #4263eb;
+    box-shadow: 0 0 0 3px rgba(66, 99, 235, 0.1);
+}
+
+.grant-form-group textarea {
+    resize: vertical;
+}
+
+.grant-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.cancel-grant-button,
+.save-grant-button {
+    padding: 11px 18px;
+    border: 1px solid #dbe2ea;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #475569;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.save-grant-button {
+    border-color: #263b80;
+    background: #263b80;
+    color: #ffffff;
+}
+
+.cancel-grant-button:disabled,
+.save-grant-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.grant-form-error {
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    background: #fef2f2;
+    color: #b91c1c;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .grant-form-grid,
+    .grant-request-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .grant-form-group.full-width {
+        grid-column: auto;
+    }
+}

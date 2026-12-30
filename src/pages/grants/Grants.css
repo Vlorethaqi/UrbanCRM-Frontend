@@ -1,0 +1,465 @@
+/* ================================
+   GRANTS PAGE
+================================ */
+
+.grants-page {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding-bottom: 30px;
+}
+
+.grants-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.grants-eyebrow {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: #718096;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+}
+
+.grants-heading h1 {
+    margin: 0;
+    color: #172554;
+    font-size: 29px;
+}
+
+.grants-heading p {
+    margin: 8px 0 0;
+    color: #718096;
+    font-size: 14px;
+}
+
+.add-grant-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 9px;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.add-grant-button:hover {
+    background: #1d4ed8;
+}
+
+.grants-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.grants-summary > div {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px 22px;
+    border: 1px solid #e8edf5;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.grants-summary span {
+    color: #718096;
+    font-size: 13px;
+}
+
+.grants-summary strong {
+    color: #172554;
+    font-size: 27px;
+}
+
+.grants-panel,
+.grant-requests-panel {
+    overflow: hidden;
+    border: 1px solid #e8edf5;
+    border-radius: 13px;
+    background: #ffffff;
+}
+
+.grants-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.grant-search {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 10px;
+    min-width: 180px;
+    height: 42px;
+    padding: 0 13px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    color: #94a3b8;
+}
+
+.grant-search:focus-within {
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+}
+
+.grant-search input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #334155;
+    font-size: 13px;
+}
+
+.grants-toolbar select {
+    height: 42px;
+    min-width: 145px;
+    padding: 0 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #475569;
+    font-size: 13px;
+}
+
+.grants-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.grants-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.grants-table th {
+    padding: 15px 17px;
+    border-bottom: 1px solid #edf0f5;
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.grants-table td {
+    padding: 15px 17px;
+    border-bottom: 1px solid #f1f5f9;
+    color: #475569;
+    font-size: 13px;
+}
+
+.grants-table tbody tr:hover {
+    background: #f8fbff;
+}
+
+.grants-table td strong {
+    color: #1e293b;
+}
+
+.grant-status {
+    display: inline-flex;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.grant-status.open {
+    background: #ecfdf5;
+    color: #047857;
+}
+
+.grant-status.closed {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.grant-actions,
+.grant-request-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.grant-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #5269b5;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.grant-actions button:hover {
+    background: #eef2ff;
+    border-color: #c7d2fe;
+}
+
+.grant-actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.grant-actions button.delete-action {
+    color: #dc2626;
+}
+
+.grants-table-footer {
+    padding: 15px 22px;
+    border-top: 1px solid #edf0f5;
+    color: #98a1af;
+    font-size: 11px;
+}
+
+.grants-message,
+.grants-error {
+    padding: 30px 20px;
+    color: #8993a3;
+    font-size: 13px;
+    text-align: center;
+}
+
+.grants-error {
+    color: #c84c55;
+}
+
+.compact-error {
+    padding: 12px 18px;
+}
+
+.grant-requests-heading {
+    padding: 20px 22px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.grant-requests-heading h2 {
+    margin: 0;
+    color: #172554;
+    font-size: 18px;
+}
+
+.grant-requests-heading p {
+    margin: 7px 0 0;
+    color: #718096;
+    font-size: 13px;
+}
+
+.grant-requests-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.grant-request-card {
+    display: flex;
+    justify-content: space-between;
+    gap: 22px;
+    padding: 20px 22px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.grant-request-card:last-child {
+    border-bottom: none;
+}
+
+.grant-request-copy {
+    min-width: 0;
+}
+
+.grant-request-type {
+    color: #5269b5;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.grant-request-copy h3 {
+    margin: 7px 0;
+    color: #263247;
+    font-size: 15px;
+}
+
+.grant-request-copy p {
+    margin: 6px 0;
+    color: #687487;
+    font-size: 13px;
+}
+
+.grant-request-copy pre {
+    max-width: 100%;
+    overflow: auto;
+    padding: 10px;
+    border-radius: 7px;
+    background: #f8fafc;
+    color: #475569;
+    font-size: 11px;
+}
+
+.grant-request-actions {
+    flex-shrink: 0;
+    align-self: center;
+}
+
+.approve-request-button,
+.reject-request-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 12px;
+    border: 1px solid #dbe2ea;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.approve-request-button {
+    border-color: #a7f3d0;
+    background: #ecfdf5;
+    color: #047857;
+}
+
+.reject-request-button {
+    border-color: #fecaca;
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+.grant-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(15, 23, 42, 0.55);
+}
+
+.grant-modal {
+    width: 100%;
+    max-width: 720px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 28px;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.grant-modal-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.grant-modal-header h2 {
+    margin: 0 0 6px;
+    color: #172033;
+    font-size: 22px;
+}
+
+.grant-modal-header p {
+    margin: 0;
+    color: #718096;
+    font-size: 13px;
+}
+
+.grant-close-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 34px;
+    height: 34px;
+    border: none;
+    border-radius: 8px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.grant-delete-modal {
+    max-width: 480px;
+}
+
+.grant-delete-content {
+    padding: 18px;
+    margin: 18px 0;
+    border: 1px solid #e8edf3;
+    border-radius: 10px;
+    background: #f8fafc;
+    color: #263247;
+}
+
+.delete-grant-button {
+    padding: 11px 18px;
+    border: 1px solid #dc2626;
+    border-radius: 8px;
+    background: #dc2626;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+@media (max-width: 750px) {
+    .grants-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .grants-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .grant-request-card {
+        flex-direction: column;
+    }
+
+    .grant-request-actions {
+        align-self: flex-start;
+    }
+}
+
+@media (max-width: 600px) {
+    .grants-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .grants-toolbar select {
+        width: 100%;
+    }
+
+    .grant-modal {
+        padding: 20px;
+    }
+}

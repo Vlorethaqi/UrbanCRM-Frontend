@@ -1,0 +1,52 @@
+.grant-details-modal {
+    max-width: 760px;
+}
+
+.grant-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.grant-details-grid > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid #edf0f5;
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+.grant-details-grid > div.full-width {
+    grid-column: 1 / -1;
+}
+
+.grant-details-grid span {
+    color: #8490a3;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.grant-details-grid strong,
+.grant-details-grid p {
+    margin: 0;
+    color: #263247;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+@media (max-width: 600px) {
+    .grant-details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .grant-details-grid > div.full-width {
+        grid-column: auto;
+    }
+}

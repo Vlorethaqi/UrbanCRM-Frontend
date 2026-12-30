@@ -1,6 +1,8 @@
 
-import { NavLink, Outlet } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import api from '../services/api';
 
 import {
     FiGrid,
@@ -17,6 +19,45 @@ import './MainLayout.css';
 
 const MainLayout = () => {
     const { user, logout } = useAuth();
+    const navigate = useNavigate();
+    const [notifications, setNotifications] = useState([]);
+    const [showNotifications, setShowNotifications] = useState(false);
+
+    useEffect(() => {
+        const fetchNotifications = async () => {
+            try {
+                const response = await api.get('/api/notifications');
+                setNotifications(response.data.data || []);
+            } catch (error) {
+                console.error('Unable to load notifications:', error);
+            }
+        };
+
+        fetchNotifications();
+    }, []);
+
+    const unreadCount = notifications.filter((notification) => !notification.is_read).length;
+
+    const handleNotificationClick = async (notification) => {
+        if (!notification.is_read) {
+            try {
+                const response = await api.patch(
+                    `/api/notifications/${notification.id}/read`
+                );
+                setNotifications((current) => current.map((item) =>
+                    item.id === notification.id ? response.data.data : item
+                ));
+            } catch (error) {
+                console.error('Unable to mark notification as read:', error);
+            }
+        }
+
+        if (notification.type === 'GRANT_REQUEST' || notification.type === 'GRANT') {
+            navigate('/grants');
+        }
+
+        setShowNotifications(false);
+    };
 
     const navigation = [
         {
@@ -126,13 +167,36 @@ const MainLayout = () => {
                         <p>Welcome to your UrbanCRM workspace.</p>
                     </div>
 
-                    <button
-                        className="notification-button"
-                        type="button"
-                        aria-label="Notifications"
-                    >
-                        <FiBell />
-                    </button>
+                    <div className="notification-area">
+                        <button
+                            className="notification-button"
+                            type="button"
+                            aria-label="Notifications"
+                            onClick={() => setShowNotifications((current) => !current)}
+                        >
+                            <FiBell />
+                            {unreadCount > 0 && <span className="notification-count">{unreadCount}</span>}
+                        </button>
+
+                        {showNotifications && (
+                            <div className="notification-menu">
+                                <div className="notification-menu-heading">Notifications</div>
+                                {notifications.length === 0 ? (
+                                    <div className="notification-empty">No notifications.</div>
+                                ) : notifications.slice(0, 8).map((notification) => (
+                                    <button
+                                        type="button"
+                                        key={notification.id}
+                                        className={`notification-item ${notification.is_read ? '' : 'unread'}`}
+                                        onClick={() => handleNotificationClick(notification)}
+                                    >
+                                        <strong>{notification.title}</strong>
+                                        <span>{notification.message}</span>
+                                    </button>
+                                ))}
+                            </div>
+                        )}
+                    </div>
                 </header>
 
                 <div className="page-content">

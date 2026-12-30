@@ -13,11 +13,14 @@ import {
 } from 'react-icons/fi';
 
 import api from '../../services/api';
+import { useAuth } from '../../context/AuthContext';
 import ActivityForm from './ActivityForm';
 import ActivityDetails from './ActivityDetails';
 import './Activities.css';
 
 const Activities = () => {
+    const { user } = useAuth();
+    const canDelete = ['SUPER_ADMIN', 'ADMIN'].includes(user?.role);
     const [activities, setActivities] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
@@ -321,14 +324,16 @@ const Activities = () => {
                                                     <FiEdit2 />
                                                 </button>
 
-                                                <button
-                                                    type="button"
-                                                    title="Delete activity"
-                                                    className="delete"
-                                                    onClick={() => handleDelete(activity.id)}
-                                                >
-                                                    <FiTrash2 />
-                                                </button>
+                                                {canDelete && (
+                                                    <button
+                                                        type="button"
+                                                        title="Delete activity"
+                                                        className="delete"
+                                                        onClick={() => handleDelete(activity.id)}
+                                                    >
+                                                        <FiTrash2 />
+                                                    </button>
+                                                )}
                                             </div>
                                         </td>
                                     </tr>

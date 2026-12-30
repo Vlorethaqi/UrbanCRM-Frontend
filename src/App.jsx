@@ -9,6 +9,7 @@ import Businesses from './pages/businesses/Businesses';
 import Contacts from './pages/contacts/Contacts';
 import Activities from './pages/activities/Activities';
 import Opportunities from './pages/opportunities/Opportunities';
+import Grants from './pages/grants/Grants';
 
 import MainLayout from './layouts/MainLayout';
 import ProtectedRoute from './components/common/ProtectedRoute';
@@ -74,6 +75,11 @@ function App() {
                     <Route
                         path="/opportunities"
                         element={<Opportunities />}
+                    />
+
+                    <Route
+                        path="/grants"
+                        element={<Grants />}
                     />
 
                 </Route>
