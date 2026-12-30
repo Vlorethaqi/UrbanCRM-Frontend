@@ -1,0 +1,181 @@
+
+.activity-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(15, 23, 42, 0.52);
+}
+
+.activity-modal {
+    width: 100%;
+    max-width: 650px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+}
+
+.activity-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 23px 25px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.activity-modal-header h2 {
+    margin: 0 0 6px;
+    color: #202b40;
+    font-size: 19px;
+}
+
+.activity-modal-header p {
+    margin: 0;
+    color: #8791a3;
+    font-size: 12px;
+}
+
+.activity-close-button {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 7px;
+    background: #f3f5f9;
+    color: #69758a;
+    cursor: pointer;
+}
+
+.activity-close-button:hover {
+    background: #e9edf5;
+}
+
+.activity-form-body {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+    padding: 23px 25px;
+}
+
+.activity-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    flex: 1;
+    min-width: 0;
+}
+
+.activity-form-group label {
+    color: #414d62;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.activity-form-group input,
+.activity-form-group select,
+.activity-form-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1px solid #dfe4ed;
+    border-radius: 7px;
+    background: white;
+    color: #29344a;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.activity-form-group input:focus,
+.activity-form-group select:focus,
+.activity-form-group textarea:focus {
+    border-color: #3157d5;
+}
+
+.activity-form-group textarea {
+    resize: vertical;
+    min-height: 85px;
+}
+
+.activity-form-row {
+    display: flex;
+    gap: 15px;
+}
+
+.activity-form-error {
+    padding: 11px 13px;
+    border: 1px solid #ffd1d1;
+    border-radius: 7px;
+    background: #fff1f1;
+    color: #c33d3d;
+    font-size: 12px;
+}
+
+.activity-form-note {
+    padding: 11px 13px;
+    border-radius: 7px;
+    background: #f5f7fb;
+    color: #778297;
+    font-size: 11px;
+}
+
+.activity-form-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 17px 25px;
+    border-top: 1px solid #edf0f5;
+}
+
+.activity-cancel-button,
+.activity-save-button {
+    padding: 10px 16px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.activity-cancel-button {
+    border: 1px solid #dfe4ed;
+    background: white;
+    color: #59657a;
+}
+
+.activity-save-button {
+    border: 1px solid #3157d5;
+    background: #3157d5;
+    color: white;
+}
+
+.activity-save-button:hover {
+    background: #2445b4;
+}
+
+.activity-save-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    .activity-form-row {
+        flex-direction: column;
+    }
+
+    .activity-modal-header,
+    .activity-form-body {
+        padding: 18px;
+    }
+
+    .activity-form-footer {
+        padding: 15px 18px;
+    }
+}

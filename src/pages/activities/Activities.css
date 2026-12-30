@@ -1,0 +1,341 @@
+
+.activities-page {
+    width: 100%;
+}
+
+.activities-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.activities-header h1 {
+    margin: 0 0 7px;
+    color: #172033;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.activities-header p {
+    margin: 0;
+    color: #7b8497;
+    font-size: 14px;
+}
+
+.activity-add-button {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 17px;
+    border: none;
+    border-radius: 8px;
+    background: #3157d5;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.activity-add-button:hover {
+    background: #2445b4;
+}
+
+.activity-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 25px;
+}
+
+.activity-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background: white;
+    border: 1px solid #e9edf4;
+    border-radius: 11px;
+}
+
+.activity-stat-icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 19px;
+}
+
+.activity-stat-icon.total {
+    background: #edf1ff;
+    color: #3157d5;
+}
+
+.activity-stat-icon.pending {
+    background: #fff5e5;
+    color: #d58b16;
+}
+
+.activity-stat-icon.progress {
+    background: #eaf4ff;
+    color: #2581ce;
+}
+
+.activity-stat-icon.completed {
+    background: #e9f8ef;
+    color: #23965b;
+}
+
+.activity-stat-card span {
+    color: #81899a;
+    font-size: 12px;
+}
+
+.activity-stat-card h3 {
+    margin: 5px 0 0;
+    color: #202b40;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.activities-container {
+    overflow: hidden;
+    background: white;
+    border: 1px solid #e9edf4;
+    border-radius: 11px;
+}
+
+.activities-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 20px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.activity-search {
+    flex: 1;
+    min-width: 180px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 12px;
+    height: 40px;
+    border: 1px solid #e1e6ef;
+    border-radius: 7px;
+    color: #8b94a5;
+}
+
+.activity-search input {
+    width: 100%;
+    border: none;
+    outline: none;
+    color: #29344a;
+    font-size: 13px;
+}
+
+.activities-toolbar select {
+    height: 40px;
+    min-width: 135px;
+    padding: 0 10px;
+    border: 1px solid #e1e6ef;
+    border-radius: 7px;
+    background: white;
+    color: #4c566b;
+    font-size: 13px;
+    outline: none;
+    cursor: pointer;
+}
+
+.activities-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.activities-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.activities-table th {
+    padding: 14px 17px;
+    background: #f8f9fc;
+    color: #7a8497;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.45px;
+    white-space: nowrap;
+}
+
+.activities-table td {
+    padding: 15px 17px;
+    border-top: 1px solid #edf0f5;
+    color: #505b70;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.activity-title-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 150px;
+    max-width: 230px;
+}
+
+.activity-title-cell strong {
+    color: #273248;
+    font-size: 13px;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.activity-title-cell span {
+    color: #929aaa;
+    font-size: 11px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.activity-type,
+.activity-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.activity-type {
+    background: #f0f2f7;
+    color: #59657a;
+}
+
+.activity-type.task {
+    background: #edf1ff;
+    color: #3157d5;
+}
+
+.activity-type.meeting {
+    background: #f2eaff;
+    color: #8250bd;
+}
+
+.activity-type.call {
+    background: #eaf5ff;
+    color: #287bb8;
+}
+
+.activity-type.email {
+    background: #fff2e7;
+    color: #c47732;
+}
+
+.activity-type.sms {
+    background: #e9f8ef;
+    color: #23965b;
+}
+
+.activity-status.pending {
+    background: #fff5e5;
+    color: #c88719;
+}
+
+.activity-status.in-progress {
+    background: #eaf4ff;
+    color: #287bb8;
+}
+
+.activity-status.completed {
+    background: #e9f8ef;
+    color: #23965b;
+}
+
+.activity-status.cancelled {
+    background: #fff0f0;
+    color: #c44c4c;
+}
+
+.activity-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.activity-actions button {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e5e9f0;
+    border-radius: 6px;
+    background: white;
+    color: #69758a;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.activity-actions button:hover {
+    background: #edf1ff;
+    border-color: #cbd6ff;
+    color: #3157d5;
+}
+
+.activity-actions button.delete:hover {
+    background: #fff0f0;
+    border-color: #ffd2d2;
+    color: #d34d4d;
+}
+
+.activity-message {
+    height: 120px;
+    text-align: center;
+    color: #8791a3 !important;
+}
+
+.activity-message.error {
+    color: #d34d4d !important;
+}
+
+.activities-footer {
+    padding: 14px 20px;
+    border-top: 1px solid #edf0f5;
+    color: #929aaa;
+    font-size: 12px;
+}
+
+@media (max-width: 1050px) {
+    .activity-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .activities-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .activities-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .activities-toolbar select {
+        width: 100%;
+    }
+
+    .activity-stats {
+        grid-template-columns: 1fr;
+    }
+}
