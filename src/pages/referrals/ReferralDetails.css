@@ -1,0 +1,83 @@
+.referral-details-modal {
+    max-width: 720px;
+}
+
+.referral-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.referral-details-grid > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid #edf0f5;
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+.referral-details-grid > div.full-width {
+    grid-column: 1 / -1;
+}
+
+.referral-details-grid span {
+    color: #8490a3;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.referral-details-grid strong,
+.referral-details-grid p {
+    margin: 0;
+    color: #263247;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.referral-admin-status {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: 18px;
+}
+
+.referral-admin-status label {
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.referral-admin-status select {
+    max-width: 240px;
+    padding: 10px 12px;
+    border: 1px solid #dbe2ea;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #475569;
+    font-size: 13px;
+}
+
+.referral-admin-status select:disabled {
+    opacity: 0.6;
+}
+
+.referral-details-modal .referral-form-actions {
+    padding-top: 18px;
+    border-top: 1px solid #e8edf3;
+}
+
+@media (max-width: 600px) {
+    .referral-details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .referral-details-grid > div.full-width {
+        grid-column: auto;
+    }
+}

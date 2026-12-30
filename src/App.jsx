@@ -11,6 +11,7 @@ import Activities from './pages/activities/Activities';
 import Opportunities from './pages/opportunities/Opportunities';
 import Grants from './pages/grants/Grants';
 import UserManagement from './pages/users/UserManagement';
+import Referrals from './pages/referrals/Referrals';
 
 import MainLayout from './layouts/MainLayout';
 import ProtectedRoute from './components/common/ProtectedRoute';
@@ -92,6 +93,7 @@ function App() {
             >
                 <Route element={<MainLayout />}>
                     <Route path="/users" element={<UserManagement />} />
+                    <Route path="/referrals" element={<Referrals />} />
                 </Route>
             </Route>
 
@@ -112,7 +114,7 @@ function App() {
                 path="/partner"
                 element={
                     isAuthenticated && user?.role === 'PARTNER'
-                        ? <div>Partner Portal – Coming soon</div>
+                        ? <Referrals />
                         : <Navigate to={getDefaultRoute()} replace />
                 }
             />
