@@ -8,6 +8,7 @@ import Dashboard from './pages/dashboard/Dashboard';
 import Businesses from './pages/businesses/Businesses';
 import Contacts from './pages/contacts/Contacts';
 import Activities from './pages/activities/Activities';
+import Opportunities from './pages/opportunities/Opportunities';
 
 import MainLayout from './layouts/MainLayout';
 import ProtectedRoute from './components/common/ProtectedRoute';
@@ -68,6 +69,11 @@ function App() {
                     <Route
                         path="/activities"
                         element={<Activities />}
+                    />
+
+                    <Route
+                        path="/opportunities"
+                        element={<Opportunities />}
                     />
 
                 </Route>

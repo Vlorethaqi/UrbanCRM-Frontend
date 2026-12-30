@@ -1,0 +1,136 @@
+/* ================================
+   OPPORTUNITY FORM
+================================ */
+
+.opportunity-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.opportunity-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.opportunity-form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.opportunity-form-group label {
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.opportunity-form-group input,
+.opportunity-form-group select,
+.opportunity-form-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 12px;
+    border: 1px solid #dbe2ea;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #172033;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.opportunity-form-group input:focus,
+.opportunity-form-group select:focus,
+.opportunity-form-group textarea:focus {
+    border-color: #4263eb;
+    box-shadow: 0 0 0 3px rgba(66, 99, 235, 0.1);
+}
+
+.opportunity-form-group textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+/* ================================
+   FORM ACTIONS
+================================ */
+
+.opportunity-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.cancel-opportunity-button,
+.save-opportunity-button {
+    padding: 11px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.cancel-opportunity-button {
+    background: #ffffff;
+    border: 1px solid #dbe2ea;
+    color: #475569;
+}
+
+.cancel-opportunity-button:hover {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+}
+
+.save-opportunity-button {
+    background: #263b80;
+    border: 1px solid #263b80;
+    color: #ffffff;
+}
+
+.save-opportunity-button:hover {
+    background: #1e306b;
+    border-color: #1e306b;
+}
+
+.cancel-opportunity-button:disabled,
+.save-opportunity-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ================================
+   FORM ERROR
+================================ */
+
+.opportunity-form-error {
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    background: #fef2f2;
+    color: #b91c1c;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.opportunity-form-hint {
+    color: #8993a3;
+    font-size: 12px;
+}
+
+@media (max-width: 600px) {
+    .opportunity-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .opportunity-form-group.full-width {
+        grid-column: auto;
+    }
+
+    .opportunity-form-actions {
+        flex-wrap: wrap;
+    }
+}
