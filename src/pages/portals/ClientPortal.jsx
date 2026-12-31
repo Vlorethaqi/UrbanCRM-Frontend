@@ -5,7 +5,8 @@ import {
     FiMapPin,
     FiMail,
     FiPhone,
-    FiUsers
+    FiUsers,
+    FiBell
 } from 'react-icons/fi';
 
 import { useAuth } from '../../context/AuthContext';
@@ -17,6 +18,7 @@ const ClientPortal = () => {
     const [businesses, setBusinesses] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
+    const [notifications, setNotifications] = useState([]);
 
     useEffect(() => {
         const fetchMyBusinesses = async () => {
@@ -35,6 +37,32 @@ const ClientPortal = () => {
 
         fetchMyBusinesses();
     }, []);
+
+    useEffect(() => {
+        const fetchMyNotifications = async () => {
+            try {
+                const response = await api.get('/api/notifications');
+                setNotifications(response.data.data || []);
+            } catch (notificationError) {
+                console.error('Unable to load client notifications:', notificationError);
+            }
+        };
+
+        fetchMyNotifications();
+    }, []);
+
+    const markNotificationAsRead = async (notification) => {
+        if (notification.is_read) return;
+
+        try {
+            const response = await api.patch(`/api/notifications/${notification.id}/read`);
+            setNotifications((current) => current.map((item) => (
+                item.id === notification.id ? response.data.data : item
+            )));
+        } catch (notificationError) {
+            console.error('Unable to mark client notification as read:', notificationError);
+        }
+    };
 
     const totalContacts = businesses.reduce(
         (total, accessRecord) => total + (accessRecord.business?.contacts?.length || 0),
@@ -86,6 +114,35 @@ const ClientPortal = () => {
                         <strong>{totalContacts}</strong>
                     </div>
                 </div>
+
+                <section className="client-notifications-panel">
+                    <div className="client-section-heading">
+                        <div>
+                            <h3><FiBell /> Notifications</h3>
+                            <p>Updates shared with your account.</p>
+                        </div>
+                        <span>{notifications.filter((notification) => !notification.is_read).length}</span>
+                    </div>
+
+                    {notifications.length === 0 ? (
+                        <div className="client-contacts-empty">No notifications yet.</div>
+                    ) : (
+                        <div className="client-notifications-list">
+                            {notifications.slice(0, 5).map((notification) => (
+                                <button
+                                    type="button"
+                                    key={notification.id}
+                                    className={`client-notification-item ${notification.is_read ? '' : 'unread'}`}
+                                    onClick={() => markNotificationAsRead(notification)}
+                                >
+                                    <strong>{notification.title}</strong>
+                                    <span>{notification.message}</span>
+                                    {notification.created_at && <small>{new Date(notification.created_at).toLocaleString()}</small>}
+                                </button>
+                            ))}
+                        </div>
+                    )}
+                </section>
 
                 {loading ? (
                     <div className="client-portal-message">Loading your business information...</div>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { FiBriefcase, FiEdit2, FiPlus, FiUserCheck, FiX } from 'react-icons/fi';
+import { FiBriefcase, FiEdit2, FiPlus, FiUserCheck, FiUsers, FiX } from 'react-icons/fi';
 import api from '../../services/api';
 import './UserManagement.css';
 
@@ -32,6 +32,8 @@ const emptyClientForm = {
     businessIds: []
 };
 
+const emptyPartnerForm = { ...emptyClientForm, businessIds: [] };
+
 const UserManagement = () => {
     const [employees, setEmployees] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -48,6 +50,11 @@ const UserManagement = () => {
     const [clientBusinessesLoading, setClientBusinessesLoading] = useState(false);
     const [clientSaving, setClientSaving] = useState(false);
     const [clientSuccess, setClientSuccess] = useState('');
+    const [showPartnerForm, setShowPartnerForm] = useState(false);
+    const [partnerForm, setPartnerForm] = useState(emptyPartnerForm);
+    const [partnerFormError, setPartnerFormError] = useState('');
+    const [partnerSaving, setPartnerSaving] = useState(false);
+    const [partnerSuccess, setPartnerSuccess] = useState('');
 
     const fetchEmployees = async () => {
         try {
@@ -87,8 +94,38 @@ const UserManagement = () => {
         }
     };
 
+    const openPartnerCreate = async () => {
+        setPartnerForm(emptyPartnerForm);
+        setPartnerFormError('');
+        setPartnerSuccess('');
+        setShowPartnerForm(true);
+        setClientBusinessesLoading(true);
+
+        try {
+            const response = await api.get('/api/businesses');
+            setClientBusinesses(response.data.data || []);
+        } catch (err) {
+            setPartnerFormError(err.response?.data?.message || 'Unable to load businesses.');
+        } finally {
+            setClientBusinessesLoading(false);
+        }
+    };
+
     const toggleClientBusiness = (businessId) => {
         setClientForm((current) => {
+            const isSelected = current.businessIds.includes(businessId);
+
+            return {
+                ...current,
+                businessIds: isSelected
+                    ? current.businessIds.filter((id) => id !== businessId)
+                    : [...current.businessIds, businessId]
+            };
+        });
+    };
+
+    const togglePartnerBusiness = (businessId) => {
+        setPartnerForm((current) => {
             const isSelected = current.businessIds.includes(businessId);
 
             return {
@@ -127,6 +164,36 @@ const UserManagement = () => {
             setClientFormError(err.response?.data?.message || 'Unable to create client account.');
         } finally {
             setClientSaving(false);
+        }
+    };
+
+    const handlePartnerSubmit = async (event) => {
+        event.preventDefault();
+
+        if (partnerForm.businessIds.length === 0) {
+            setPartnerFormError('Select at least one business for this partner.');
+            return;
+        }
+
+        setPartnerSaving(true);
+        setPartnerFormError('');
+        setPartnerSuccess('');
+
+        try {
+            const response = await api.post('/api/accounts/partners', {
+                ...partnerForm,
+                email: partnerForm.email.trim().toLowerCase()
+            });
+
+            setPartnerSuccess(
+                `Partner account created for ${response.data.data.first_name} ${response.data.data.last_name}. Referral code: ${response.data.data.referral_code}.`
+            );
+            setPartnerForm(emptyPartnerForm);
+            setShowPartnerForm(false);
+        } catch (err) {
+            setPartnerFormError(err.response?.data?.message || 'Unable to create partner account.');
+        } finally {
+            setPartnerSaving(false);
         }
     };
 
@@ -193,9 +260,12 @@ const UserManagement = () => {
                 <div>
                     <span className="users-eyebrow">COMPANY ADMINISTRATION</span>
                     <h1>User Management</h1>
-                    <p>Create employee accounts and client access for your company.</p>
+                    <p>Create employee, client and partner accounts for your company.</p>
                 </div>
                 <div className="user-create-actions">
+                    <button className="add-partner-button" onClick={openPartnerCreate}>
+                        <FiUsers /> Add Partner
+                    </button>
                     <button className="add-client-button" onClick={openClientCreate}>
                         <FiBriefcase /> Add Client
                     </button>
@@ -206,6 +276,7 @@ const UserManagement = () => {
             </div>
 
             {clientSuccess && <div className="client-created-message">{clientSuccess}</div>}
+            {partnerSuccess && <div className="partner-created-message">{partnerSuccess}</div>}
 
             {loading ? <div className="users-message">Loading employees...</div>
                 : error ? <div className="users-error">{error}</div>
@@ -319,6 +390,62 @@ const UserManagement = () => {
                             <button type="button" className="cancel-employee-button" onClick={() => setShowClientForm(false)} disabled={clientSaving}>Cancel</button>
                             <button type="submit" className="save-employee-button" disabled={clientSaving || clientBusinessesLoading || clientBusinesses.length === 0}>
                                 <FiUserCheck /> {clientSaving ? 'Creating...' : 'Create Client'}
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>}
+
+            {showPartnerForm && <div className="employee-modal-overlay" onClick={() => !partnerSaving && setShowPartnerForm(false)}>
+                <div className="employee-modal client-modal" onClick={(event) => event.stopPropagation()}>
+                    <div className="employee-modal-header">
+                        <div>
+                            <h2>Create Partner Account</h2>
+                            <p>The partner receives a referral code and access to referrals for your company.</p>
+                        </div>
+                        <button className="employee-close-button" onClick={() => !partnerSaving && setShowPartnerForm(false)} aria-label="Close">
+                            <FiX />
+                        </button>
+                    </div>
+
+                    {partnerFormError && <div className="users-error form-error">{partnerFormError}</div>}
+
+                    <form onSubmit={handlePartnerSubmit}>
+                        <div className="employee-form-grid">
+                            <label>First Name *<input value={partnerForm.first_name} onChange={(event) => setPartnerForm({ ...partnerForm, first_name: event.target.value })} required maxLength={100} /></label>
+                            <label>Last Name *<input value={partnerForm.last_name} onChange={(event) => setPartnerForm({ ...partnerForm, last_name: event.target.value })} required maxLength={100} /></label>
+                            <label>Email *<input type="email" value={partnerForm.email} onChange={(event) => setPartnerForm({ ...partnerForm, email: event.target.value })} required /></label>
+                            <label>Temporary Password *<input type="password" value={partnerForm.password} onChange={(event) => setPartnerForm({ ...partnerForm, password: event.target.value })} required minLength={8} /></label>
+                            <label>Phone<input value={partnerForm.phone} onChange={(event) => setPartnerForm({ ...partnerForm, phone: event.target.value })} /></label>
+                        </div>
+
+                        <div className="client-business-select-section">
+                            <h3>Businesses *</h3>
+                            <p>Select businesses this partner is authorized to associate with referrals.</p>
+                            {clientBusinessesLoading ? (
+                                <div className="client-business-select-message">Loading businesses...</div>
+                            ) : clientBusinesses.length === 0 ? (
+                                <div className="client-business-select-message">Create a business first, then return here to add its partner account.</div>
+                            ) : (
+                                <div className="client-business-options">
+                                    {clientBusinesses.map((business) => (
+                                        <label className="client-business-option" key={business.id}>
+                                            <input
+                                                type="checkbox"
+                                                checked={partnerForm.businessIds.includes(business.id)}
+                                                onChange={() => togglePartnerBusiness(business.id)}
+                                            />
+                                            <span><strong>{business.name}</strong><small>{business.business_number || business.municipality || 'Business profile'}</small></span>
+                                        </label>
+                                    ))}
+                                </div>
+                            )}
+                        </div>
+
+                        <div className="employee-form-actions">
+                            <button type="button" className="cancel-employee-button" onClick={() => setShowPartnerForm(false)} disabled={partnerSaving}>Cancel</button>
+                            <button type="submit" className="save-employee-button" disabled={partnerSaving || clientBusinessesLoading || clientBusinesses.length === 0}>
+                                <FiUserCheck /> {partnerSaving ? 'Creating...' : 'Create Partner'}
                             </button>
                         </div>
                     </form>
