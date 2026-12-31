@@ -13,7 +13,8 @@ import {
     FiGift,
     FiBell,
     FiLogOut,
-    FiUserCheck
+    FiUserCheck,
+    FiLayers
 } from 'react-icons/fi';
 import { hasPermission } from '../utils/permissions';
 
@@ -24,8 +25,50 @@ const MainLayout = () => {
     const navigate = useNavigate();
     const [notifications, setNotifications] = useState([]);
     const [showNotifications, setShowNotifications] = useState(false);
+    const [companies, setCompanies] = useState([]);
+    const [activeCompanyId, setActiveCompanyId] = useState(() => (
+        localStorage.getItem('urbancrm_active_company_id') ||
+        (user?.company_id ? String(user.company_id) : '')
+    ));
 
     useEffect(() => {
+        if (user?.role !== 'SUPER_ADMIN') return;
+
+        const fetchCompanies = async () => {
+            try {
+                const response = await api.get('/api/companies');
+                const availableCompanies = response.data.data || [];
+                setCompanies(availableCompanies);
+
+                const savedId = localStorage.getItem('urbancrm_active_company_id');
+                const savedCompanyExists = availableCompanies.some(
+                    (company) => String(company.id) === String(savedId)
+                );
+                const preferredCompany = availableCompanies.find(
+                    (company) => String(company.id) === String(user.company_id)
+                );
+                const nextCompanyId = savedCompanyExists
+                    ? String(savedId)
+                    : String(preferredCompany?.id || availableCompanies[0]?.id || '');
+
+                if (nextCompanyId) {
+                    setActiveCompanyId(nextCompanyId);
+                    if (nextCompanyId !== savedId) {
+                        localStorage.setItem('urbancrm_active_company_id', nextCompanyId);
+                        window.location.reload();
+                    }
+                }
+            } catch (error) {
+                console.error('Unable to load companies:', error);
+            }
+        };
+
+        fetchCompanies();
+    }, [user?.role, user?.company_id]);
+
+    useEffect(() => {
+        if (user?.role === 'SUPER_ADMIN' && !activeCompanyId) return;
+
         const fetchNotifications = async () => {
             try {
                 const response = await api.get('/api/notifications');
@@ -36,7 +79,16 @@ const MainLayout = () => {
         };
 
         fetchNotifications();
-    }, []);
+    }, [user?.role, activeCompanyId]);
+
+    const handleCompanyChange = (event) => {
+        const companyId = event.target.value;
+        if (!companyId || companyId === activeCompanyId) return;
+
+        localStorage.setItem('urbancrm_active_company_id', companyId);
+        setActiveCompanyId(companyId);
+        window.location.reload();
+    };
 
     const unreadCount = notifications.filter((notification) => !notification.is_read).length;
 
@@ -101,11 +153,16 @@ const MainLayout = () => {
             label: 'User Management',
             path: '/users',
             icon: <FiUserCheck />
+        }] : []),
+        ...(user?.role === 'SUPER_ADMIN' ? [{
+            label: 'Companies',
+            path: '/companies',
+            icon: <FiLayers />
         }] : [])
     ];
 
     const visibleNavigation = navigation.filter((item) => {
-        if (item.path === '/users') return true;
+        if (item.path === '/users' || item.path === '/companies') return true;
         if (item.path === '/referrals') {
             return ['ADMIN', 'SUPER_ADMIN'].includes(user?.role);
         }
@@ -187,35 +244,47 @@ const MainLayout = () => {
                         <p>Welcome to your UrbanCRM workspace.</p>
                     </div>
 
-                    <div className="notification-area">
-                        <button
-                            className="notification-button"
-                            type="button"
-                            aria-label="Notifications"
-                            onClick={() => setShowNotifications((current) => !current)}
-                        >
-                            <FiBell />
-                            {unreadCount > 0 && <span className="notification-count">{unreadCount}</span>}
-                        </button>
-
-                        {showNotifications && (
-                            <div className="notification-menu">
-                                <div className="notification-menu-heading">Notifications</div>
-                                {notifications.length === 0 ? (
-                                    <div className="notification-empty">No notifications.</div>
-                                ) : notifications.slice(0, 8).map((notification) => (
-                                    <button
-                                        type="button"
-                                        key={notification.id}
-                                        className={`notification-item ${notification.is_read ? '' : 'unread'}`}
-                                        onClick={() => handleNotificationClick(notification)}
-                                    >
-                                        <strong>{notification.title}</strong>
-                                        <span>{notification.message}</span>
-                                    </button>
-                                ))}
-                            </div>
+                    <div className="topbar-actions">
+                        {user?.role === 'SUPER_ADMIN' && (
+                            <label className="active-company-picker">
+                                <span>Company workspace</span>
+                                <select value={activeCompanyId} onChange={handleCompanyChange} aria-label="Select company workspace">
+                                    {companies.map((company) => (
+                                    <option value={String(company.id)} key={company.id}>{company.name}</option>
+                                    ))}
+                                </select>
+                            </label>
                         )}
+                        <div className="notification-area">
+                            <button
+                                className="notification-button"
+                                type="button"
+                                aria-label="Notifications"
+                                onClick={() => setShowNotifications((current) => !current)}
+                            >
+                                <FiBell />
+                                {unreadCount > 0 && <span className="notification-count">{unreadCount}</span>}
+                            </button>
+
+                            {showNotifications && (
+                                <div className="notification-menu">
+                                    <div className="notification-menu-heading">Notifications</div>
+                                    {notifications.length === 0 ? (
+                                        <div className="notification-empty">No notifications.</div>
+                                    ) : notifications.slice(0, 8).map((notification) => (
+                                        <button
+                                            type="button"
+                                            key={notification.id}
+                                            className={`notification-item ${notification.is_read ? '' : 'unread'}`}
+                                            onClick={() => handleNotificationClick(notification)}
+                                        >
+                                            <strong>{notification.title}</strong>
+                                            <span>{notification.message}</span>
+                                        </button>
+                                    ))}
+                                </div>
+                            )}
+                        </div>
                     </div>
                 </header>
 

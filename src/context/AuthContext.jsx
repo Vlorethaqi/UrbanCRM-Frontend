@@ -26,6 +26,12 @@ export const AuthProvider = ({ children }) => {
         localStorage.setItem('urbancrm_token', newToken);
         localStorage.setItem('urbancrm_user', JSON.stringify(loggedInUser));
 
+        if (loggedInUser.role === 'SUPER_ADMIN' && loggedInUser.company_id) {
+            localStorage.setItem('urbancrm_active_company_id', String(loggedInUser.company_id));
+        } else {
+            localStorage.removeItem('urbancrm_active_company_id');
+        }
+
         setToken(newToken);
         setUser(loggedInUser);
 
@@ -35,6 +41,7 @@ export const AuthProvider = ({ children }) => {
     const logout = () => {
         localStorage.removeItem('urbancrm_token');
         localStorage.removeItem('urbancrm_user');
+        localStorage.removeItem('urbancrm_active_company_id');
 
         setToken(null);
         setUser(null);

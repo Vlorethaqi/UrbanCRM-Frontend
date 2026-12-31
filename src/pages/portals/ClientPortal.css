@@ -1,0 +1,334 @@
+/* ========================================
+   CLIENT PORTAL PAGE
+======================================== */
+
+.client-portal-page {
+    min-height: 100vh;
+    background: #f5f7fb;
+    color: #202938;
+}
+
+.client-portal-topbar {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 12px 6%;
+    background: #ffffff;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.client-portal-brand,
+.client-portal-user,
+.client-portal-user-copy {
+    display: flex;
+    align-items: center;
+}
+
+.client-portal-brand {
+    gap: 11px;
+}
+
+.client-brand-icon {
+    width: 39px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: #4776e6;
+    color: #ffffff;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.client-portal-brand > div,
+.client-portal-user-copy {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+}
+
+.client-portal-brand strong,
+.client-portal-user-copy strong {
+    color: #202938;
+    font-size: 13px;
+}
+
+.client-portal-brand span:last-child,
+.client-portal-user-copy span {
+    color: #8993a3;
+    font-size: 11px;
+}
+
+.client-portal-user {
+    gap: 20px;
+}
+
+.client-logout-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    border: 1px solid #e5e9f0;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #596579;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.client-logout-button:hover {
+    border-color: #cbd5e3;
+    background: #f8faff;
+}
+
+.client-portal-content {
+    width: min(1120px, 88%);
+    margin: 0 auto;
+    padding: 42px 0 60px;
+}
+
+.client-portal-heading {
+    margin-bottom: 24px;
+}
+
+.client-portal-eyebrow,
+.client-business-eyebrow {
+    color: #4776e6;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+}
+
+.client-portal-heading h1 {
+    margin: 8px 0;
+    font-size: 28px;
+    letter-spacing: -0.6px;
+}
+
+.client-portal-heading p,
+.client-section-heading p {
+    margin: 0;
+    color: #8993a3;
+    font-size: 13px;
+}
+
+.client-portal-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.client-portal-summary > div {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px 20px;
+    border: 1px solid #edf0f5;
+    border-radius: 10px;
+    background: #ffffff;
+}
+
+.client-portal-summary span,
+.client-business-details span,
+.client-business-description > span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #8490a1;
+    font-size: 12px;
+}
+
+.client-portal-summary strong {
+    font-size: 25px;
+}
+
+.client-business-list {
+    display: grid;
+    gap: 18px;
+}
+
+.client-business-card {
+    padding: 24px;
+    border: 1px solid #edf0f5;
+    border-radius: 11px;
+    background: #ffffff;
+}
+
+.client-business-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.client-business-header h2 {
+    margin: 7px 0 0;
+    font-size: 20px;
+}
+
+.client-business-status {
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: #eef3ff;
+    color: #4776e6;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.client-business-details {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+    padding: 17px;
+    border-radius: 8px;
+    background: #f8f9fc;
+}
+
+.client-business-details > div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.client-business-details strong {
+    color: #303b4d;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.client-business-description {
+    margin-top: 18px;
+}
+
+.client-business-description p {
+    margin: 7px 0 0;
+    color: #596579;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.client-contacts-section {
+    margin-top: 24px;
+}
+
+.client-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 13px;
+}
+
+.client-section-heading h3 {
+    margin: 0 0 5px;
+    font-size: 15px;
+}
+
+.client-section-heading > span {
+    min-width: 27px;
+    height: 27px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #eef3ff;
+    color: #4776e6;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.client-contacts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.client-contact-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+    padding: 15px;
+    border: 1px solid #edf0f5;
+    border-radius: 8px;
+}
+
+.client-contact-card strong {
+    font-size: 13px;
+}
+
+.client-contact-card > span {
+    color: #8993a3;
+    font-size: 11px;
+}
+
+.client-contact-card a {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #4776e6;
+    font-size: 11px;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.client-portal-message,
+.client-portal-error,
+.client-contacts-empty {
+    padding: 22px;
+    border: 1px solid #edf0f5;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #7b8798;
+    font-size: 13px;
+}
+
+.client-portal-error {
+    border-color: #f3d2d2;
+    background: #fff8f8;
+    color: #b54747;
+}
+
+.client-contacts-empty {
+    padding: 14px;
+    background: #f8f9fc;
+}
+
+@media (max-width: 700px) {
+    .client-portal-topbar {
+        padding: 12px 5%;
+    }
+
+    .client-portal-user-copy {
+        display: none;
+    }
+
+    .client-portal-content {
+        width: 90%;
+        padding-top: 30px;
+    }
+
+    .client-business-details {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .client-portal-summary,
+    .client-business-details,
+    .client-contacts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .client-business-card {
+        padding: 18px;
+    }
+
+    .client-business-header {
+        flex-direction: column;
+    }
+}

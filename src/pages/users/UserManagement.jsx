@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { FiEdit2, FiPlus, FiUserCheck, FiX } from 'react-icons/fi';
+import { FiBriefcase, FiEdit2, FiPlus, FiUserCheck, FiX } from 'react-icons/fi';
 import api from '../../services/api';
 import './UserManagement.css';
 
@@ -23,6 +23,15 @@ const emptyForm = {
     is_active: true
 };
 
+const emptyClientForm = {
+    first_name: '',
+    last_name: '',
+    email: '',
+    phone: '',
+    password: '',
+    businessIds: []
+};
+
 const UserManagement = () => {
     const [employees, setEmployees] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -32,6 +41,13 @@ const UserManagement = () => {
     const [formData, setFormData] = useState(emptyForm);
     const [formError, setFormError] = useState('');
     const [saving, setSaving] = useState(false);
+    const [showClientForm, setShowClientForm] = useState(false);
+    const [clientForm, setClientForm] = useState(emptyClientForm);
+    const [clientFormError, setClientFormError] = useState('');
+    const [clientBusinesses, setClientBusinesses] = useState([]);
+    const [clientBusinessesLoading, setClientBusinessesLoading] = useState(false);
+    const [clientSaving, setClientSaving] = useState(false);
+    const [clientSuccess, setClientSuccess] = useState('');
 
     const fetchEmployees = async () => {
         try {
@@ -52,6 +68,66 @@ const UserManagement = () => {
         setFormData(emptyForm);
         setFormError('');
         setShowForm(true);
+    };
+
+    const openClientCreate = async () => {
+        setClientForm(emptyClientForm);
+        setClientFormError('');
+        setClientSuccess('');
+        setShowClientForm(true);
+        setClientBusinessesLoading(true);
+
+        try {
+            const response = await api.get('/api/businesses');
+            setClientBusinesses(response.data.data || []);
+        } catch (err) {
+            setClientFormError(err.response?.data?.message || 'Unable to load businesses.');
+        } finally {
+            setClientBusinessesLoading(false);
+        }
+    };
+
+    const toggleClientBusiness = (businessId) => {
+        setClientForm((current) => {
+            const isSelected = current.businessIds.includes(businessId);
+
+            return {
+                ...current,
+                businessIds: isSelected
+                    ? current.businessIds.filter((id) => id !== businessId)
+                    : [...current.businessIds, businessId]
+            };
+        });
+    };
+
+    const handleClientSubmit = async (event) => {
+        event.preventDefault();
+
+        if (clientForm.businessIds.length === 0) {
+            setClientFormError('Select at least one business for this client.');
+            return;
+        }
+
+        setClientSaving(true);
+        setClientFormError('');
+        setClientSuccess('');
+
+        try {
+            const response = await api.post('/api/accounts/clients', {
+                ...clientForm,
+                email: clientForm.email.trim().toLowerCase()
+            });
+
+            setClientSuccess(
+                `Client account created for ${response.data.data.first_name} ${response.data.data.last_name}. They can now sign in at /login.`
+            );
+            setClientForm(emptyClientForm);
+            setShowClientForm(false);
+        } catch (err) {
+            setClientFormError(err.response?.data?.message || 'Unable to create client account.');
+        } finally {
+            setClientSaving(false);
+        }
     };
 
     const openEdit = (employee) => {
@@ -117,12 +193,19 @@ const UserManagement = () => {
                 <div>
                     <span className="users-eyebrow">COMPANY ADMINISTRATION</span>
                     <h1>User Management</h1>
-                    <p>Create employees and assign access to CRM modules.</p>
+                    <p>Create employee accounts and client access for your company.</p>
                 </div>
-                <button className="add-employee-button" onClick={openCreate}>
-                    <FiPlus /> Add Employee
-                </button>
+                <div className="user-create-actions">
+                    <button className="add-client-button" onClick={openClientCreate}>
+                        <FiBriefcase /> Add Client
+                    </button>
+                    <button className="add-employee-button" onClick={openCreate}>
+                        <FiPlus /> Add Employee
+                    </button>
+                </div>
             </div>
+
+            {clientSuccess && <div className="client-created-message">{clientSuccess}</div>}
 
             {loading ? <div className="users-message">Loading employees...</div>
                 : error ? <div className="users-error">{error}</div>
@@ -181,6 +264,62 @@ const UserManagement = () => {
                         <div className="employee-form-actions">
                             <button type="button" className="cancel-employee-button" onClick={() => setShowForm(false)} disabled={saving}>Cancel</button>
                             <button type="submit" className="save-employee-button" disabled={saving}><FiUserCheck /> {saving ? 'Saving...' : editingEmployee ? 'Save Access' : 'Create Employee'}</button>
+                        </div>
+                    </form>
+                </div>
+            </div>}
+
+            {showClientForm && <div className="employee-modal-overlay" onClick={() => !clientSaving && setShowClientForm(false)}>
+                <div className="employee-modal client-modal" onClick={(event) => event.stopPropagation()}>
+                    <div className="employee-modal-header">
+                        <div>
+                            <h2>Create Client Account</h2>
+                            <p>The client will be linked to your company and the selected businesses.</p>
+                        </div>
+                        <button className="employee-close-button" onClick={() => !clientSaving && setShowClientForm(false)} aria-label="Close">
+                            <FiX />
+                        </button>
+                    </div>
+
+                    {clientFormError && <div className="users-error form-error">{clientFormError}</div>}
+
+                    <form onSubmit={handleClientSubmit}>
+                        <div className="employee-form-grid">
+                            <label>First Name *<input value={clientForm.first_name} onChange={(event) => setClientForm({ ...clientForm, first_name: event.target.value })} required maxLength={100} /></label>
+                            <label>Last Name *<input value={clientForm.last_name} onChange={(event) => setClientForm({ ...clientForm, last_name: event.target.value })} required maxLength={100} /></label>
+                            <label>Email *<input type="email" value={clientForm.email} onChange={(event) => setClientForm({ ...clientForm, email: event.target.value })} required /></label>
+                            <label>Temporary Password *<input type="password" value={clientForm.password} onChange={(event) => setClientForm({ ...clientForm, password: event.target.value })} required minLength={8} /></label>
+                            <label>Phone<input value={clientForm.phone} onChange={(event) => setClientForm({ ...clientForm, phone: event.target.value })} /></label>
+                        </div>
+
+                        <div className="client-business-select-section">
+                            <h3>Businesses *</h3>
+                            <p>Select which business information this client can access in the portal.</p>
+                            {clientBusinessesLoading ? (
+                                <div className="client-business-select-message">Loading businesses...</div>
+                            ) : clientBusinesses.length === 0 ? (
+                                <div className="client-business-select-message">Create a business first, then return here to add its client account.</div>
+                            ) : (
+                                <div className="client-business-options">
+                                    {clientBusinesses.map((business) => (
+                                        <label className="client-business-option" key={business.id}>
+                                            <input
+                                                type="checkbox"
+                                                checked={clientForm.businessIds.includes(business.id)}
+                                                onChange={() => toggleClientBusiness(business.id)}
+                                            />
+                                            <span><strong>{business.name}</strong><small>{business.business_number || business.municipality || 'Business profile'}</small></span>
+                                        </label>
+                                    ))}
+                                </div>
+                            )}
+                        </div>
+
+                        <div className="employee-form-actions">
+                            <button type="button" className="cancel-employee-button" onClick={() => setShowClientForm(false)} disabled={clientSaving}>Cancel</button>
+                            <button type="submit" className="save-employee-button" disabled={clientSaving || clientBusinessesLoading || clientBusinesses.length === 0}>
+                                <FiUserCheck /> {clientSaving ? 'Creating...' : 'Create Client'}
+                            </button>
                         </div>
                     </form>
                 </div>

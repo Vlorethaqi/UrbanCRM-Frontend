@@ -174,6 +174,35 @@
     font-size: 12px;
 }
 
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+}
+
+.active-company-picker {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 190px;
+}
+
+.active-company-picker span {
+    color: #8993a3;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.active-company-picker select {
+    max-width: 250px;
+    padding: 8px 10px;
+    border: 1px solid #e1e7f0;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #334155;
+    font-size: 12px;
+}
+
 .notification-button {
     width: 39px;
     height: 39px;
@@ -316,6 +345,18 @@
     .topbar {
         min-height: 75px;
         padding: 15px 20px;
+    }
+
+    .topbar-actions {
+        gap: 10px;
+    }
+
+    .active-company-picker {
+        min-width: 130px;
+    }
+
+    .active-company-picker select {
+        max-width: 155px;
     }
 
     .page-content {

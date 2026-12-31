@@ -12,6 +12,8 @@ import Opportunities from './pages/opportunities/Opportunities';
 import Grants from './pages/grants/Grants';
 import UserManagement from './pages/users/UserManagement';
 import Referrals from './pages/referrals/Referrals';
+import ClientPortal from './pages/portals/ClientPortal';
+import CompanyManagement from './pages/companies/CompanyManagement';
 
 import MainLayout from './layouts/MainLayout';
 import ProtectedRoute from './components/common/ProtectedRoute';
@@ -97,13 +99,19 @@ function App() {
                 </Route>
             </Route>
 
+            <Route element={<ProtectedRoute allowedRoles={['SUPER_ADMIN']} />}>
+                <Route element={<MainLayout />}>
+                    <Route path="/companies" element={<CompanyManagement />} />
+                </Route>
+            </Route>
+
             {/* CLIENT PORTAL */}
 
             <Route
                 path="/client"
                 element={
                     isAuthenticated && user?.role === 'CLIENT'
-                        ? <div>Client Portal – Coming soon</div>
+                        ? <ClientPortal />
                         : <Navigate to={getDefaultRoute()} replace />
                 }
             />

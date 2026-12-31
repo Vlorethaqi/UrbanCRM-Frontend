@@ -17,6 +17,11 @@ api.interceptors.request.use(
             config.headers.Authorization = `Bearer ${token}`;
         }
 
+        const activeCompanyId = localStorage.getItem('urbancrm_active_company_id');
+        if (activeCompanyId) {
+            config.headers['x-company-id'] = activeCompanyId;
+        }
+
         return config;
     },
     (error) => Promise.reject(error)
